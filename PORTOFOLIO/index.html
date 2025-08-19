@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio - Angga Saputra</title>
+
+  <!-- Background Decorative -->
+  <div class="bg-decor">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <style>
+    /* Reset & Global */
+    * {
+      margin: 0; padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+      perspective: 1000px;
+      cursor: none;
+    }
+
+    /* Theme Variables */
+    :root {
+      --bg: #ffffff;
+      --text: #222;
+      --primary: #0077ff;
+      --secondary: #555;
+    }
+    .dark-mode {
+      --bg: #121212;
+      --text: #f1f1f1;
+      --primary: #00c3ff;
+      --secondary: #ccc;
+    }
+
+    /* Background Decoration */
+    .bg-decor {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      overflow: hidden;
+      z-index: -1;
+    }
+    .bg-decor span {
+      position: absolute;
+      display: block;
+      width: 40px; height: 40px;
+      background: rgba(0, 119, 255, 0.15);
+      border-radius: 50%;
+      animation: floatAnim 20s linear infinite;
+      bottom: -150px;
+    }
+    .bg-decor span:nth-child(1) { left: 10%; width: 60px; height: 60px; animation-delay: 0s; }
+    .bg-decor span:nth-child(2) { left: 40%; animation-delay: 3s; animation-duration: 18s; }
+    .bg-decor span:nth-child(3) { left: 70%; width: 90px; height: 90px; animation-delay: 6s; animation-duration: 22s; }
+    .bg-decor span:nth-child(4) { left: 85%; width: 30px; height: 30px; animation-delay: 1s; animation-duration: 16s; }
+    .bg-decor span:nth-child(5) { left: 25%; width: 50px; height: 50px; animation-delay: 8s; animation-duration: 20s; }
+
+    @keyframes floatAnim {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+      50% { opacity: 0.4; }
+      100% { transform: translateY(-1200px) rotate(360deg); opacity: 0; }
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 15px 40px;
+      position: sticky; top: 0; z-index: 1000;
+      background: var(--bg);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .logo { font-size: 1.4rem; font-weight: bold; color: var(--primary); }
+    .nav-links { display: flex; list-style: none; }
+    .nav-links li { margin: 0 12px; }
+    .nav-links a {
+      text-decoration: none; color: var(--text);
+      font-weight: 500; transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    #toggle-mode {
+      border: none; background: transparent; font-size: 22px;
+      cursor: pointer; margin-left: 15px;
+    }
+
+    /* Hero */
+    .hero {
+      display: flex; flex-direction: column; justify-content: center;
+      align-items: center; min-height: 100vh; text-align: center;
+      padding: 0 20px;
+    }
+    .profile-img {
+      width: 180px; height: 180px; border-radius: 50%;
+      border: 4px solid var(--primary);
+      margin-bottom: 20px;
+      object-fit: cover;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+      transition: transform 0.6s ease, box-shadow 0.3s ease;
+      transform-style: preserve-3d;
+    }
+    .profile-img:hover {
+      transform: rotateY(15deg) rotateX(8deg) scale(1.05);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+    }
+    .hero h2 { font-size: 2rem; margin-bottom: 10px; animation: fadeUp 1s ease; }
+    .hero p { font-size: 1.1rem; color: var(--secondary); animation: fadeUp 1.4s ease; }
+
+    /* Section */
+    .section {
+      padding: 70px 20px; max-width: 1000px; margin: auto; text-align: center;
+    }
+    .section h2 {
+      margin-bottom: 25px; font-size: 1.8rem; color: var(--primary);
+      border-bottom: 2px solid var(--primary); display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    /* Card */
+    .card {
+      background: var(--bg); border: 1px solid #ddd;
+      border-radius: 12px; padding: 20px;
+      max-width: 600px; margin: auto;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      transform-style: preserve-3d;
+    }
+    .card:hover {
+      transform: rotateY(-8deg) rotateX(5deg) scale(1.02);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    /* Skills */
+    .skills-list {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 15px;
+    }
+    .skills-list li {
+      list-style: none; background: var(--primary); color: #fff;
+      padding: 10px 20px; border-radius: 20px; font-weight: bold;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .skills-list li:hover {
+      transform: translateY(-5px) scale(1.1);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    /* Portfolio */
+    .portfolio-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+    .portfolio-item {
+      background: var(--bg); border-radius: 12px; overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: transform 0.4s;
+      transform-style: preserve-3d;
+    }
+    .portfolio-item:hover {
+      transform: rotateY(10deg) rotateX(6deg) scale(1.03);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+    .portfolio-item img {
+      width: 100%; height: 180px; object-fit: cover;
+    }
+    .portfolio-item p { padding: 15px; font-weight: 500; }
+
+    /* Contact */
+    form {
+      display: flex; flex-direction: column; max-width: 450px; margin: auto;
+    }
+    form input, form textarea {
+      margin: 10px 0; padding: 12px;
+      border: 1px solid #ccc; border-radius: 6px;
+    }
+    form button {
+      padding: 12px; border: none; border-radius: 6px;
+      background: var(--primary); color: #fff; font-weight: bold;
+      cursor: pointer; transition: transform 0.3s, background 0.3s;
+    }
+    form button:hover {
+      background: #005fcc;
+      transform: translateY(-3px) scale(1.05);
+    }
+
+    .social-links { margin-top: 20px; }
+    .social-links a {
+      color: var(--primary); margin: 0 8px; text-decoration: none;
+      transition: color 0.3s, transform 0.3s;
+    }
+    .social-links a:hover {
+      text-decoration: underline;
+      transform: scale(1.1);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center; padding: 20px; margin-top: 40px;
+      background: var(--bg); color: var(--secondary);
+      border-top: 1px solid #ddd;
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: none; }
+    }
+    .fade-in, .slide-in, .zoom-in {
+      opacity: 0; transform: translateY(20px);
+      transition: all 0.6s ease;
+    }
+    .slide-in { transform: translateX(-30px); }
+    .zoom-in { transform: scale(0.9); }
+    .show { opacity: 1; transform: none; }
+
+    /* Custom Cursor */
+    .cursor {
+      width: 20px; height: 20px;
+      border: 2px solid var(--primary);
+      border-radius: 50%;
+      position: fixed;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      transition: transform 0.15s ease-out, width 0.2s, height 0.2s, background 0.2s;
+      z-index: 9999;
+    }
+    .cursor.click {
+      width: 35px; height: 35px;
+      background: rgba(0, 119, 255, 0.2);
+    }
+
+    /* Responsive */
+    @media(max-width: 768px) {
+      .navbar { flex-wrap: wrap; padding: 12px 20px; }
+      .nav-links { flex-direction: column; margin-top: 10px; text-align: center; }
+      .nav-links li { margin: 8px 0; }
+      .hero h2 { font-size: 1.5rem; }
+      .hero p { font-size: 1rem; }
+      .profile-img { width: 140px; height: 140px; }
+      .section { padding: 50px 15px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <h1 class="logo">Portofolio</h1>
+      <ul class="nav-links">
+        <li><a href="#home">Beranda</a></li>
+        <li><a href="#about">Tentang</a></li>
+        <li><a href="#experience">Pengalaman</a></li>
+        <li><a href="#skills">Keterampilan</a></li>
+        <li><a href="#portfolio">Portofolio</a></li>
+        <li><a href="#contact">Kontak</a></li>
+      </ul>
+      <button id="toggle-mode">🌙</button>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <img src="images/profile.jpg" alt="Foto Profil" class="profile-img">
+    <h2>Halo, Saya <span class="typing"></span></h2>
+    <p>Calon Web Developer | Mahasiswa Teknik Informatika</p>
+  </section>
+
+  <!-- Tentang -->
+  <section id="about" class="section fade-in">
+    <h2>Tentang Saya</h2>
+    <p><strong>Nama:</strong> Ludfi Dwi Septanto Rinaidi Angga Saputra</p>
+    <p><strong>Status:</strong> Mahasiswa Semester 7</p>
+    <p><strong>Prodi:</strong> Teknik Informatika</p>
+    <p><strong>Minat:</strong> Pengembangan Web & Pemanfaatan AI</p>
+    <p><strong>Kampus:</strong> UNIROW Tuban</p>
+  </section>
+
+  <!-- Pengalaman -->
+  <section id="experience" class="section slide-in">
+    <h2>Pengalaman</h2>
+    <div class="card">
+      <h3>CRUD Website dengan Bantuan AI</h3>
+      <p>Membuat sistem CRUD sederhana untuk tugas kuliah menggunakan PHP, HTML, CSS, dan bantuan AI.</p>
+    </div>
+  </section>
+
+  <!-- Keterampilan -->
+  <section id="skills" class="section zoom-in">
+    <h2>Keterampilan</h2>
+    <ul class="skills-list">
+      <li>HTML, CSS, JavaScript</li>
+      <li>PHP & MySQL</li>
+      <li>Pemanfaatan AI untuk coding</li>
+    </ul>
+  </section>
+
+  <!-- Portofolio -->
+  <section id="portfolio" class="section fade-in">
+    <h2>Portofolio</h2>
+    <div class="portfolio-grid">
+      <div class="portfolio-item">
+        <img src="images/CRUD.png" alt="Proyek 1">
+        <p>CRUD Web App</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontak -->
+  <section id="contact" class="section slide-in">
+    <h2>Kontak</h2>
+    <form action="https://formsubmit.co/ludfidwiseptantorinaidianggasa@gmail.com" method="POST">
+  <input type="text" name="Nama" placeholder="Nama" required>
+  <input type="email" name="Email" placeholder="Email" required>
+  <textarea name="Pesan" placeholder="Pesan" required></textarea>
+  
+  <!-- Opsi tambahan -->
+  <input type="hidden" name="_captcha" value="false"> 
+  <input type="hidden" name="_next" value="https://yourwebsite.com/thanks.html"> 
+  
+  <button type="submit">Kirim</button>
+</form>
+
+
+    <div class="social-links">
+  <a href="https://www.linkedin.com/in/ludfi-dwi-septanto-rinaidi-angga-saputra/" target="_blank">LinkedIn</a> | 
+  <a href="https://github.com/AnggaSaputra78" target="_blank">GitHub</a> | 
+  <a href="https://www.instagram.com/anggasaputra787/" target="_blank">Instagram</a>
+</div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Ludfi Dwi Septanto Rinaidi Angga Saputra - Portofolio</p>
+  </footer>
+
+  <!-- Cursor Custom -->
+  <div class="cursor"></div>
+
+  <!-- Script -->
+  <script src="js/script.js"></script>
+  <script>
+    const cursor = document.querySelector('.cursor');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.pageX + 'px';
+      cursor.style.top = e.pageY + 'px';
+    });
+    document.addEventListener('click', () => {
+      cursor.classList.add('click');
+      setTimeout(() => cursor.classList.remove('click'), 200);
+    });
+  </script>
+</body>
+</html>
